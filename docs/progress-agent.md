@@ -1,16 +1,38 @@
-# Project work record
+# Active workstream: feat-offline-presentations
 
-State revision: starter-1
-Status: No active workstream
-Current gate: None; the project is not initialized yet
-Next action: The human describes the first goal. The agent then follows [start page](/docs/framework/start.md) and plans that goal.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: Owner review of the proposed first version
+Next action: Owner approves the plan or requests changes. Do not build until approval.
+Workspace: [First version plan](/docs/workstreams/active/feat-offline-presentations/plan.md)
+Repository / branch: edwardansberg/presentation-harness / feat-offline-presentations
+Implementation base: 082f12e81bc3dbc789d6a9b3bf1d6fdf592fbea7
+Snapshot observation: On 2026-12-28 the agent inspected the generated repository, origin, main, HEAD, worktrees and index. No pre-existing changes or competing workstreams. Plan under review is 21a929aaaafe3bcaba0ff49af65f74689bd22538.
 
-## Scope and authority
+## Goal and scope
 
-No workstream, scope, decision or approval is recorded. The [standing agreement](/docs/context.md#standing-working-agreement) is not established yet; starter text grants nothing.
+Deliver the [first milestone](/docs/roadmap.md) from the owner's 2026-12-28 brief. Any speaker should be able to paste one prompt into an existing coding agent and get a fully scripted talk they can edit offline. Separate presentation creation from software maintenance. No private materials in the public repository.
 
-## Evidence and resumption
+## Decisions and authorization
 
-Nothing has been inspected or checked for this project. Inspect the repository before initialization and preserve any existing work. Use the [scaffold](/docs/framework/workstream-template.md) when a real workstream starts; a quick change needs none.
+The owner authorized project setup and a proposal under the [standing agreement](/docs/context.md#standing-working-agreement). Only the planning work is authorized now. No implementation approval or acceptance recorded. Merge, release, deployment, destructive actions and spending remain reserved for explicit permission.
 
-[Context](/docs/context.md), [roadmap](/docs/roadmap.md) and [debt](/docs/techdebt.md) hold no project commitments yet. The [briefing](/docs/progress.md) derives from starter-1.
+## Acceptance criteria and plan
+
+The [design and checks](/docs/workstreams/active/feat-offline-presentations/plan.md) are proposals. Owner judges visual quality, spoken flow, usability and acceptance.
+
+- [x] Initialize from the default template branch, inspect the references and document the proposed workflow and [README prompt](/README.md#copy-this-into-your-coding-agent).
+- [ ] Minimum working loop before design expansion. After approval, read the [build playbook](/docs/framework/build.md) and test storage and printing from a local file first. Create an original short talk with editable slides and speech, navigation, pace, real save status and recovery. Confirm offline reopen, accurate timing and preservation through agent revision.
+- [ ] Complete authoring, optional sourced research, original demo, flexible art direction, charts, tables, fullscreen and responsive editing. Check both visual directions and review the speech. Use new output versions for recovery.
+- [ ] Before owner review, prove the exact prompt from a clean checkout, including a 25-minute researched talk and later revision. Run the [acceptance suite](/docs/workstreams/active/feat-offline-presentations/plan.md#acceptance-and-verification), inspect rendered pages, correct defects and rerun. Document limits. Publish verified increments on this branch under the agreement.
+
+## Evidence and unresolved risks
+
+- Verified setup on 2026-12-28, Windows, plan 21a929a. Compared complete template and base trees per [context](/docs/context.md#framework-provenance-and-local-decisions). Checked changed document links, whitespace, MIT notice, unchanged framework files and staged scope. Passed. The README is a preview and deliberately stops without the future guide.
+- Verified reference behavior on 2026-12-28. Read the owner-supplied HTML implementation and inspected the rendered PDF locally. In isolated offline Chrome, exercised arrows, selection, slides-only mode, Escape, title and transcript editing, time updates, local recovery and reopening a saved copy in a fresh mobile-sized profile. Print mode hid speech and navigation. Both input hashes were unchanged. No reference content is included here.
+- Limits of the reference. Speed is fixed, slides-only stays in the browser viewport and draft fields depend on order. Proposed improvements include adjustable pace, browser fullscreen and stable IDs. Local draft access across profiles is unreliable. Save HTML is the explicit handoff.
+- Pending for the product. All runtime, design, compatibility, onboarding and export checks. Validate local storage failure, font coverage, clean-machine browser availability and print fidelity early. Keep original files if import fails. Report any unmet requirement before review.
+
+## Human review and next gate
+
+Review plan 21a929a and the README preview. Owner approval starts implementation only. At the later acceptance checkpoint supply directly openable HTML and PDF, verification results and remaining limits.
