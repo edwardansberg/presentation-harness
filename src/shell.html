@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation</title>
+<style>/*STYLE*/</style>
+</head><body>
+<nav aria-label="Presentation">
+  <div class="group switch">
+    <button id="prev" aria-label="Previous slide" title="Previous slide (←)">←</button>
+    <select id="jump" aria-label="Jump to slide"></select>
+    <button id="next" aria-label="Next slide" title="Next slide (→)">→</button>
+  </div>
+  <div class="group pace">
+    <output id="total" aria-label="Estimated speaking time"></output>
+    <label><input id="wpm" aria-label="Words per minute" type="number" min="1" max="999" inputmode="numeric"> wpm</label>
+  </div>
+  <div class="group actions">
+    <button id="edit" aria-pressed="false">Edit</button>
+    <button id="present">Present</button>
+    <button id="print" aria-label="Print or save slides as PDF">PDF</button>
+    <button id="save" title="Download a copy with your speech and edits">Save HTML</button>
+  </div>
+  <div id="status" role="status"></div>
+  <div id="warning" role="alert"></div>
+</nav>
+<main></main>
+<div id="stage" hidden>
+  <button id="back" aria-label="Previous slide">←</button>
+  <button id="exit">Exit</button>
+  <button id="forward" aria-label="Next slide">→</button>
+</div>
+<script type="application/json" id="deck"></script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,5 +1,13 @@
 # Agent Instructions
 
+## Choose the task first
+
+For a personal presentation, use the presentation guide named in the [README](README.md) and keep the checkout read-only. Work in a private folder outside Git. If the guide is missing, explain that this version is still in planning and stop. Never start a development workstream for a deck.
+
+## Developing presentation-harness
+
+The instructions below apply only to changes to the harness.
+
 One human chooses outcomes, makes material decisions and accepts results. One coding agent plans, builds, verifies, publishes and maintains the records.
 
 A link is not a read. After session checks, read more only for the current procedure or a specific open question. Stop once evidence supports the authorized action. Never skip safety or authority checks. Reuse current, applicable instructions already supplied in full.
@@ -76,4 +84,3 @@ A small, clear, reversible, low-risk change needs no workstream: inspect, change
 - Deployment, recovery or incidents: relevant `docs/ops/` runbooks. Trust boundaries and secrets: `docs/security/`.
 - Choosing direction or closing work: roadmap and debt.
 - Optional features only on human request: `docs/framework/optional/README.md`.
-- In the upstream framework repository only: its record, briefing and workspaces are in `docs/upstream/`, and the files above are product starters. Read [template maintenance](docs/upstream/maintain-template.md). Applications delete `docs/upstream/` and this line.
