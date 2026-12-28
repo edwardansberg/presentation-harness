@@ -46,13 +46,39 @@ background:var(--bg);color:var(--fg);font-family:var(--copy);--bg:var(--paper);-
 .slide img{width:50%;object-fit:cover;display:block}
 .image-left img{order:-1}
 .field{white-space:pre-wrap;overflow-wrap:anywhere}
-.copy>div.field:first-child{color:var(--pop);font-size:1.55cqw;font-weight:bold;letter-spacing:.11em;text-transform:uppercase}
+.kicker{color:var(--pop);font-size:1.55cqw;font-weight:bold;letter-spacing:.11em;text-transform:uppercase}
+.copy>div.kicker{margin-bottom:.5cqw}
 h1{font:700 6.5cqw/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
 .split h1,.image-left h1{font-size:5.45cqw}
 .copy p{font-size:2.55cqw;line-height:1.28;text-wrap:pretty;max-width:56ch}
 .copy h1+div.field{font:700 10cqw/1 var(--display);letter-spacing:-.05em;color:var(--pop)}
 footer{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:end;gap:1cqw;font:1.28cqw/1.2 var(--copy)}
 .folio{margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer a{color:inherit;text-underline-offset:.18em}
+.chart,.table{font-variant-numeric:tabular-nums}
+.chart h1,.table h1{font-size:4.7cqw}
+.chart p,.table p{font-size:2cqw}
+.copy>.chart{display:grid;grid-template-columns:fit-content(32%) 1fr auto;align-items:center;
+  gap:1.2cqw 2cqw;font-size:2.1cqw;font-weight:600;line-height:1.15;margin:1cqw 0}
+.track{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.fill{height:2.3cqw;background:var(--pop)}
+.value{text-align:end;white-space:nowrap}
+.unit{white-space:pre}
+[aria-invalid=true]{outline:2px solid #ca3312!important}
+.fields input{display:block;width:100%;background:white}
+table{width:100%;border-collapse:collapse;line-height:1.2;font-size:2.1cqw}
+th,td{text-align:start;padding:1cqw 1cqw 1cqw 0;border-bottom:1px solid currentColor}
+th{color:var(--pop)}
+.panorama{position:relative}
+.panorama img{position:absolute;inset:0;width:100%;height:100%}
+.panorama .copy{z-index:1;align-self:end;margin:0;padding:2cqw 5cqw 4cqw;background:var(--bg);gap:1cqw}
+.panorama h1{font-size:4cqw}
+.panorama footer{inset-inline:5cqw;bottom:1.3cqw}
+.poster .copy{align-items:center;text-align:center}
+.poster h1{font-size:4.5cqw}
+.poster .copy .stat{font-size:13cqw}
+.statement h1{color:var(--pop)}
+.statement .copy p{max-width:45ch}
 @media screen{
 .editing .field{outline:1px dashed currentColor;outline-offset:2px;cursor:text;min-width:1em;min-height:1em}
 .editing .field:focus{outline:3px solid #1094ed}

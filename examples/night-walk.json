@@ -1,0 +1,136 @@
+{
+  "id": "night-walk",
+  "lang": "en",
+  "wpm": 125,
+  "theme": {
+    "paper": "#FFF6E5",
+    "ink": "#101D42",
+    "accent": "#A52D23",
+    "highlight": "#FFE694",
+    "font": "serif"
+  },
+  "slides": [
+    {
+      "id": "moonrise",
+      "layout": "split",
+      "tone": "dark",
+      "kicker": "Bell Quay · Sample plan",
+      "title": "The night walk",
+      "body": "One evening, a short loop and a cup of tea.",
+      "image": "art/moonrise.svg",
+      "alt": "Two neighbors in bright coats follow a winding path past lamplit houses under a huge yellow moon.",
+      "speech": "Have you ever heard a bicycle coming home? First there’s the little tick of the gears. Then the clank of the gate. Then, if it’s my neighbor, a long argument with the lock.\n\nI’d like to invite our block out for an evening to listen for things like that. Let me take you through a trial run in a fictional neighborhood called Bell Quay. By the end, we’ll have a plan we can try on our own street."
+    },
+    {
+      "id": "arrival",
+      "layout": "statement",
+      "tone": "tint",
+      "kicker": "A question for the hosts",
+      "title": "Could I come on my own?",
+      "body": "Picture the first minute for someone who knows nobody.",
+      "speech": "Imagine you’ve seen our flyer in the bakery. You get to the meeting place and six people are standing in a circle, laughing. Would you walk up and say hello?\n\nI might take a very long look at my phone. I might even keep walking. So here’s the first decision I’d make as a host. Give the person coming alone a way to find us, and give them someone whose whole job is to say hello."
+    },
+    {
+      "id": "door",
+      "layout": "image-left",
+      "tone": "light",
+      "kicker": "The invitation",
+      "title": "Look for the blue door",
+      "body": "Friday at 7 pm outside Bell Quay Hall. Jo will be wearing a red scarf.",
+      "image": "art/door.svg",
+      "alt": "Jo waits in a red scarf beside the blue arched door of the hall. Light spills from the window onto the pavement.",
+      "speech": "At Bell Quay, the hall has a bright blue door. We’ll put a picture of it on the flyer. Jo will be out front in that red scarf, facing the street.\n\nHere’s what I’d love to hear when I get there. “Hi, I’m Jo. Are you here for the walk? We’re heading down to the bridge and back. There’s a bench halfway along, and you’re welcome to stay here for tea if you’d prefer.”"
+    },
+    {
+      "id": "hour",
+      "layout": "chart",
+      "tone": "dark",
+      "kicker": "Illustrative schedule",
+      "title": "Where the hour goes",
+      "body": "We’ll spend 25 minutes on the move.",
+      "unit": " min",
+      "bars": [
+        {
+          "label": "Welcome",
+          "value": 10
+        },
+        {
+          "label": "Walking",
+          "value": 25
+        },
+        {
+          "label": "Listening",
+          "value": 10
+        },
+        {
+          "label": "Tea",
+          "value": 15
+        }
+      ],
+      "speech": "Let’s give the whole evening an hour. These are sample timings, so try them against the distances on your own block.\n\nWe’ve got ten minutes to gather and twenty-five minutes of walking, counting both directions. That leaves ten minutes by the water and a full quarter of an hour for tea. If we’re running late, I’d turn around a little sooner. I want to keep those minutes at the end for the people who’ve just got talking."
+    },
+    {
+      "id": "bridge",
+      "layout": "split",
+      "tone": "light",
+      "kicker": "At the bridge",
+      "title": "How far can you hear?",
+      "body": "Listen for one sound close by and one across the water.",
+      "image": "art/bridge.svg",
+      "alt": "A swallow skims the river under a stone bridge. Gold reflections break into rings of light on the water.",
+      "speech": "Now we’re at the bridge. We’ve got a few minutes to settle in before we fall quiet for a minute. We’ll start just as the sound of the church bell fades. You can listen, watch the water, or feel the vibration under your feet.\n\nFor me, the closest sound is the zipper on my coat. The farthest might be a train rounding the bend. And the lovely thing is that the person beside me can spend the very same minute watching rings spread out across the river."
+    },
+    {
+      "id": "hosts",
+      "layout": "table",
+      "tone": "tint",
+      "kicker": "Sample volunteer roster",
+      "title": "Who’s hosting?",
+      "body": "Three neighbors share the work.",
+      "rows": [
+        [
+          "Host",
+          "During the walk",
+          "At the finish"
+        ],
+        [
+          "Jo",
+          "Greet arrivals at the hall",
+          "Pour tea"
+        ],
+        [
+          "Sam",
+          "Lead the route",
+          "Gather stories"
+        ],
+        [
+          "Kit",
+          "Walk at the back",
+          "Check everyone’s back"
+        ]
+      ],
+      "speech": "Who makes that minute possible? Jo, who met us at the door, stays at the hall to put the kettle on and chat with anyone who stays behind. Sam leads the walk. Kit brings up the rear.\n\nKit gets a say in the pace. If the front of the group is getting away, Kit calls a pause. Back at the hall, Sam can ask what we noticed while Kit checks that everyone’s made it back."
+    },
+    {
+      "id": "rehearsal",
+      "layout": "poster",
+      "tone": "dark",
+      "kicker": "The rehearsal",
+      "stat": "7 pm",
+      "title": "Try it a week early",
+      "body": "Check the route in the evening light before you print the flyer.",
+      "speech": "Before we promise anybody a bench or a finish time, let’s meet at seven the Friday before. Bring somebody who hasn’t seen the route. Can they find that door? Is the path still open after dark? Is there a step down to the water that we forgot to mention?\n\nTime the loop together. Write down the distance, surfaces, seating and any steps for the flyer. If the river path doesn’t work, we can try the square instead."
+    },
+    {
+      "id": "tea",
+      "layout": "image-left",
+      "tone": "light",
+      "kicker": "Back at the hall",
+      "title": "Bring back one sound",
+      "body": "Who will try the route with me next Friday?",
+      "image": "art/tea.svg",
+      "alt": "Two steaming cups and a small drawing of a bicycle rest on a checked cloth beside a window.",
+      "speech": "There’s one last thing I’d put on the tea table. A stack of blank cards. Draw something you noticed, write a few words, or just enjoy your tea.\n\nI can already picture two little wheels on my card. Maybe the person next to me will lean over and say, “That’s my bike. I really have to fix that lock.”\n\nThat’s the introduction I’m hoping for. So, who’ll meet me outside our hall next Friday at seven to try the route?"
+    }
+  ]
+}

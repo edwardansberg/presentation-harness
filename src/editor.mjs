@@ -133,17 +133,72 @@ export function editor(api) {
       box.oninput=()=>update(box)
       return node
     }
-    if(s.kicker!=null) field(copy,'div',s,'kicker','Section')
+    if(s.kicker!=null) field(copy,'div',s,'kicker','Section').classList.add('kicker')
     field(copy,'h1',s,'title','Title')
-    if(s.stat!=null) field(copy,'div',s,'stat','Key figure')
+    if(s.stat!=null) field(copy,'div',s,'stat','Key figure').classList.add('stat')
     if(s.body!=null) field(copy,'p',s,'body','Slide text')
     if(s.image) {
       const image=el(slide,'img')
       image.alt=s.alt
       image.src=s.image
     }
-    // Data graphics and references
+    if(s.rows) {
+      const table=el(copy,'table')
+      s.rows.forEach((row,r)=>{
+        const tr=el(table,'tr')
+        row.forEach((_,c)=>{
+          const cell=field(tr,r?'td':'th',row,c,'Row '+(r+1)+', column '+(c+1))
+          if(!r) cell.scope='col'
+        })
+      })
+    }
+    if(s.bars) {
+      const graph=el(copy,'div','chart')
+      const fills=[]
+      function redraw() {
+        const max=Math.max(...s.bars.map(b=>b.value))||1
+        fills.forEach((fill,n)=>fill.style.width=100*s.bars[n].value/max+'%')
+      }
+      s.bars.forEach((bar,n)=>{
+        field(graph,'span',bar,'label','Bar '+(n+1))
+        fills.push(el(el(graph,'div','track'),'div','fill'))
+        const value=el(graph,'span','value')
+        const number=el(value,'span','field',bar.value)
+        const label='Value '+(n+1)
+        number.setAttribute('aria-label',label)
+        const box=el(el(details,'label','',label),'input')
+        box.type='number';box.min=0;box.step='any';box.value=bar.value
+        const change=source=>{
+          const raw=source===box ? box.value : number.textContent.trim()
+          const valid=raw!=='' && Number.isFinite(Number(raw)) && Number(raw)>=0
+          source.setAttribute('aria-invalid',String(!valid))
+          if(!valid) {tell('Use a positive number or zero. Invalid entries revert on leaving.');return}
+          bar.value=Number(raw)
+          if(source===box) number.textContent=bar.value
+          else box.value=bar.value
+          redraw();persist();inspect()
+        }
+        for(const target of [number,box]) {
+          target.oninput=()=>change(target)
+          target.onblur=()=>{
+            target.removeAttribute('aria-invalid')
+            number.textContent=box.value=String(bar.value)
+          }
+        }
+        el(value,'span','unit',s.unit||'')
+      })
+      redraw()
+    }
     const footer=el(copy,'footer')
+    s.sources?.forEach((source,n)=>{
+      const link=field(footer,source.url?'a':'span',source,'label','Source '+(n+1))
+      if(source.url) {
+        link.href=source.url
+        link.rel='noopener noreferrer'
+        link.target='_blank'
+        link.onclick=e=>{if(editing)e.preventDefault()}
+      }
+    })
     el(footer,'span','folio',pad(i+1)+' / '+pad(deck.slides.length))
     details.ontoggle=()=>details.querySelectorAll('textarea').forEach(size)
     return {article,slide,copy,frame,details,speech,time}
@@ -163,6 +218,7 @@ export function editor(api) {
       const items=Array.from(copy.children)
       const bounds=items.map(x=>x.getBoundingClientRect())
       if(bounds.some(b=>b.top<area.top-1 || b.bottom>area.bottom+1) ||
+         [...copy.querySelectorAll('td,th,.field,.value')].some(n=>n.clientWidth && n.scrollWidth>n.clientWidth+2) ||
          items.some(n=>n.scrollWidth>n.clientWidth+2) ||
          bounds.some((b,i)=>i && b.top<bounds[i-1].bottom-1))
         issues.push(label+' text exceeds the slide. Shorten it or split the slide.')

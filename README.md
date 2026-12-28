@@ -1,39 +1,43 @@
 # presentation-harness
 
-Turn a brief into an editable, offline presentation with a complete timed speech and a slides-only PDF. Use the coding agent you already have.
+Give your coding agent a topic, a pile of research or a talk you’ve already edited. Get a complete first draft with a timed speech, an offline editor and a slides-only PDF.
 
 ## Copy this into your coding agent
 
-**Preview only.** The first version is in planning. The presentation guide and generator are still to come.
-
 ```text
-Help me create or revise a presentation. Get a fresh copy of
-https://github.com/edwardansberg/presentation-harness or use an existing copy.
+Help me create or revise a presentation. Get a copy of
+https://github.com/edwardansberg/presentation-harness or use my existing checkout.
 Follow PRESENTATION.md. If it's missing, tell me and stop.
 
-Handle setup for me. Keep my files outside the repository. Don't publish
-anything. If I'm revising a talk, start from my latest saved HTML and
-preserve my edits.
+Handle setup for me. Keep my files outside the repository. Don't publish anything.
+For revisions, start from my latest saved HTML and preserve my edits.
 
-Ask what I need, using anything I've already told you. Suggest defaults
-for missing details. Research only if I ask, and link claims to sources
-you've checked.
+Ask only what's missing. Suggest defaults. Use any research I provide.
+Look for additional sources only if I ask. Check what supports each claim.
 
-Design the slides and write the full speech in my voice. Check the timing
-and layout. Give me the editable offline HTML and slides-only PDF, tell me
-what you verified, and show me how to save edits for our next session.
+Give me a complete first draft with designed slides and a natural speech
+for every slide. Check the timing, layout and sources. Deliver editable
+offline HTML and a slides-only PDF. Tell me what you verified and show
+me how to save my edits for our next session.
 ```
 
-Add your brief in the same message or answer the agent when it asks.
+Add your brief now or answer the agent when it asks. For example,
+
+> I have notes from three community meetings. Use only those notes to make a ten-minute talk for our neighbors. Keep it warm and direct.
 
 > I need a 25-minute presentation about the future of urban transportation for a general audience. Research the subject, create attractive slides and write my complete speech.
 
-## Return to a talk
+## Make the draft yours
 
-The planned editor saves a draft in your browser. Use **Save HTML** to take your edits with you. Give that file to your agent next time. The HTML includes your speech. Share the PDF when people should see only the slides.
+1. Open the **HTML** in a current desktop browser. Click **Edit** and type on a slide or in the speech. **Edit slide text** gives you larger fields, useful on a phone.
+2. Change **wpm** (words per minute) to match your pace. Your speech sets the time for each slide and the whole talk.
+3. Choose **Save HTML** or press Ctrl/⌘+S. Check the downloaded copy and give it to the agent next time. Browser drafts stay local and may be unavailable in private browsing.
+4. Choose **Present** and navigate with the arrows. Escape returns to editing. Choose **PDF** and Save as PDF for a fresh slides-only copy. Use background graphics, no headers or footers and the slide page size.
+
+**Share carefully.** HTML contains your speech. The PDF contains only the slides, including any visible citations. No account or hosting is needed to open either file. Your coding agent’s own data practices still apply.
 
 ## Develop the harness
 
-[Progress-Driven SDLC](https://github.com/edwardansberg/progress-driven-sdlc) guides work on the software. Creating a talk requires no branches, commits or approvals. For changes to the harness, start with [AGENTS.md](AGENTS.md), the [current plan](docs/progress-agent.md) and the [roadmap](docs/roadmap.md).
+Only software maintenance follows [Progress-Driven SDLC](https://github.com/edwardansberg/progress-driven-sdlc). See [AGENTS.md](AGENTS.md), the [work record](docs/progress-agent.md) and [roadmap](docs/roadmap.md). The [authoring guide](PRESENTATION.md) includes setup and the [original example](examples/night-walk.json).
 
 [MIT license](LICENSE) · [Framework notice](docs/framework/LICENSE)
