@@ -1,11 +1,10 @@
-The public MIT repository is set up, and the [README prompt](/README.md#copy-this-into-your-coding-agent) is a preview. I checked the reference HTML and PDF and verified the project documents. No product code has been built or tested.
+The first version is ready for your review. Clean-checkout tests passed for supplied research, a full researched draft, offline editing, saved revisions and slides-only PDFs. Phone layouts were tested in Chrome simulations.
 
-**Proposed architecture** — Your agent writes the talk. One offline HTML file holds the editable slides, speech, timing and design. Browser drafts recover local changes. Use **Save HTML** to carry edits into a new agent session.
+- **The night walk** · 5 minutes · editable HTML and slides-only PDF
+- **Urban transportation** · 25 minutes · editable HTML and slides-only PDF
 
-**Build order** — Prove editing and reopening first, then add research, flexible layouts, charts, illustrations, tables and an original demo.
+Try **Edit**, change a title and a speech paragraph, then check the timing. Choose **Save HTML** and reopen the download. The original stays intact.
 
-**Acceptance** — From a clean checkout, the prompt must produce a researched 25-minute talk within one minute of target and a slides-only PDF. Automated checks cover timing, offline use, edit preservation, overflow, navigation and export. You judge the design and speech.
+**Do you accept this version or want changes?** Merging is a separate decision. Until then, use the development checkout with the [README prompt](/README.md#copy-this-into-your-coding-agent).
 
-**Do you approve the [first-version plan](/docs/workstreams/active/feat-offline-presentations/plan.md) for implementation?**
-
-Source: [Work record](/docs/progress-agent.md), plan-1.
+Source: [Work record](/docs/progress-agent.md), review-1.
