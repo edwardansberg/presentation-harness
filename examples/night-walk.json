@@ -12,6 +12,7 @@
   "slides": [
     {
       "id": "moonrise",
+      "titleScale": 1.43,
       "layout": "split",
       "tone": "dark",
       "kicker": "Bell Quay · Sample plan",
@@ -23,6 +24,8 @@
     },
     {
       "id": "arrival",
+      "align": "center",
+      "titleScale": 1.24,
       "layout": "statement",
       "tone": "tint",
       "kicker": "A question for the hosts",

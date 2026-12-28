@@ -44,9 +44,9 @@ For a new deck skip extraction. For an edit, change the extracted JSON first. It
 - Unique simple IDs (letters, digits, hyphens, underscores). BCP 47 language tag, optional `dir` of `rtl` or `ltr`. Integer pace 1–999. The builder assigns a fresh revision.
 - Fonts for `font` and optional `bodyFont` are sans, serif, rounded, classic, mono. Use six-digit hex colors. Check accent on paper, highlight on ink and ink on highlight. Tone is light, dark or tint.
 - Every slide needs id, layout, tone, title and speech. Optional kicker, body, stat and sources. Speech paragraphs use two newlines. Sources are an array of objects like `{"label":"Study, p. 6","url":"https://example.org/study"}`. Omit the URL for supplied documents. Use short visible labels.
-- `statement` for expressive type, `poster` for a short stat. `split` and `image-left` take a near-square image on the right or left. `panorama` uses wide art with text over the lower portion. Include `alt` and an `image` relative to the JSON folder (PNG, JPEG, WebP or self-contained SVG). Avoid external resources, hidden metadata or scripts.
+- `statement` for expressive type, `poster` for a short stat. A poster shows the title above the number, so use a question or a complete heading. `split` and `image-left` take a near-square image on the right or left. `panorama` uses wide art with text over the lower portion. Include `alt` and an `image` relative to the JSON folder (PNG, JPEG, WebP or self-contained SVG). Avoid external resources, hidden metadata or scripts.
 - `chart` takes `"bars":[{"label":"Walking","value":12}],"unit":" min"` with nonnegative numeric values. `table` takes `"rows":[["Mode","Time"],["Walk","12 min"]]` with a header row and equal-length rows of strings.
-- See [the demo](examples/night-walk.json) for a full example. Layout warnings call for editing or splitting content.
+- Vary composition by slide. Optional `align` sets text to start, center or end. Use `position` (top, middle, bottom) for vertical placement, `imageWidth` (30–65 percent for split or image-left) to change the crop, and `titleScale` (0.8–1.5) for emphasis. Check crops and contrast. See [the demo](examples/night-walk.json) for a full example. Layout warnings call for editing or splitting content.
 
 ## Verify and deliver
 

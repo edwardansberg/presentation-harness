@@ -32,7 +32,8 @@ strong{color:var(--green)}
 .prose,.script{font:clamp(18px,1.4vw,23px)/1.52 Georgia,serif;white-space:pre-wrap}
 textarea{width:100%;resize:vertical;display:block;padding:10px;border:1px solid #99b4a6;border-radius:6px;background:white}
 .script{min-height:180px}
-.fields,.script,.editing .prose{display:none}
+.fields,.script,.caption,.editing .prose{display:none}
+.editing .caption{display:block;color:var(--green);font-size:15px;font-weight:600;margin:0 0 6px}
 .editing .fields,.editing .script{display:block}
 .fields{font-size:15px;margin-bottom:16px}
 .fields label{display:block;margin:10px 0}
@@ -48,15 +49,15 @@ background:var(--bg);color:var(--fg);font-family:var(--copy);--bg:var(--paper);-
 .field{white-space:pre-wrap;overflow-wrap:anywhere}
 .kicker{color:var(--pop);font-size:1.55cqw;font-weight:bold;letter-spacing:.11em;text-transform:uppercase}
 .copy>div.kicker{margin-bottom:.5cqw}
-h1{font:700 6.5cqw/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
-.split h1,.image-left h1{font-size:5.45cqw}
+h1{font:700 calc(var(--title,6.5cqw) * var(--title-scale,1))/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.split,.image-left{--title:5.45cqw}
 .copy p{font-size:2.55cqw;line-height:1.28;text-wrap:pretty;max-width:56ch}
 .copy h1+div.field{font:700 10cqw/1 var(--display);letter-spacing:-.05em;color:var(--pop)}
 footer{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:end;gap:1cqw;font:1.28cqw/1.2 var(--copy)}
 .folio{margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 footer a{color:inherit;text-underline-offset:.18em}
 .chart,.table{font-variant-numeric:tabular-nums}
-.chart h1,.table h1{font-size:4.7cqw}
+.chart,.table{--title:4.7cqw}
 .chart p,.table p{font-size:2cqw}
 .copy>.chart{display:grid;grid-template-columns:fit-content(32%) 1fr auto;align-items:center;
   gap:1.2cqw 2cqw;font-size:2.1cqw;font-weight:600;line-height:1.15;margin:1cqw 0}
@@ -72,10 +73,15 @@ th{color:var(--pop)}
 .panorama{position:relative}
 .panorama img{position:absolute;inset:0;width:100%;height:100%}
 .panorama .copy{z-index:1;align-self:end;margin:0;padding:2cqw 5cqw 4cqw;background:var(--bg);gap:1cqw}
-.panorama h1{font-size:4cqw}
+.panorama{--title:4cqw}
 .panorama footer{inset-inline:5cqw;bottom:1.3cqw}
-.poster .copy{align-items:center;text-align:center}
-.poster h1{font-size:4.5cqw}
+.poster .copy,.slide .copy[data-align=center]{text-align:center}
+.poster .copy p,.slide .copy[data-align=center] p{margin-inline:auto}
+.slide .copy[data-align=start]{text-align:start}
+.slide .copy[data-align=start] p{margin-inline:0 auto}
+.slide .copy[data-align=end]{text-align:end}
+.slide .copy[data-align=end] p{margin-inline:auto 0}
+.poster{--title:4.5cqw}
 .poster .copy .stat{font-size:13cqw}
 .statement h1{color:var(--pop)}
 .statement .copy p{max-width:45ch}
@@ -87,7 +93,8 @@ th{color:var(--pop)}
 .show article.active{display:grid;position:fixed;inset:0;place-items:center;grid-template-columns:100%;min-height:0;width:100%;margin:0}
 .show .frame{position:static;width:min(100vw,177.77778vh)}
 #stage{position:fixed;bottom:10px;right:10px;opacity:0;transition:opacity .2s}
-#stage:hover,#stage:focus-within{opacity:1}
+#stage:hover,#stage:has(button:focus-visible){opacity:1}
+#stage:focus{outline:none}
 #stage button{opacity:.92}
 @media(pointer:coarse){#stage{opacity:.75}}
 }
@@ -108,6 +115,8 @@ th{color:var(--pop)}
   #total{font-size:15px}
   button{padding:0 10px}
   .actions button{flex:1;max-width:140px}
+  .fields textarea,.fields input,#wpm{font-size:16px}
+  .frame{min-width:0}
   #status:not(:empty),#warning:not(:empty){padding:0}
 }
 @media screen and (max-height:490px){nav{position:relative}article{scroll-margin-top:10px}.frame{position:static}}

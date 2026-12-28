@@ -29,6 +29,10 @@ Add your brief now or answer the agent when it asks. For example,
 
 ## Make the draft yours
 
+![The night walk demo with a moonlit street illustration, a five-minute timer and an editable speech alongside slide one](examples/preview.png)
+
+To try this [five-minute demo](examples/night-walk.json), add “Build the included night walk example for me” to the prompt.
+
 1. Open the **HTML** in a current desktop browser. Click **Edit** and type on a slide or in the speech. **Edit slide text** gives you larger fields, useful on a phone.
 2. Change **wpm** (words per minute) to match your pace. Your speech sets the time for each slide and the whole talk.
 3. Choose **Save HTML** or press Ctrl/⌘+S. Check the downloaded copy and give it to the agent next time. Browser drafts stay local and may be unavailable in private browsing.

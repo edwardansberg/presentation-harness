@@ -25,10 +25,18 @@ export function model() {
     assert(Array.isArray(d.slides) && d.slides.length,'Add slides')
     const ids=new Set()
     for(const slide of d.slides) {
-      keys(slide,['id','layout','tone','title','kicker','body','speech','stat','image','alt','bars','rows','unit','sources'])
+      keys(slide,['id','layout','tone','title','kicker','body','speech','stat','image','alt','bars','rows','unit','sources',
+        'align','position','imageWidth','titleScale'])
       const check=(ok,message)=>assert(ok,slide.id+': '+message)
       check(string(slide.id) && id.test(slide.id) && !ids.has(slide.id),'Choose a unique slide ID')
       ids.add(slide.id)
+      check([undefined,'start','center','end'].includes(slide.align),'Choose start, center or end alignment')
+      check([undefined,'top','middle','bottom'].includes(slide.position),'Choose top, middle or bottom')
+      if(slide.imageWidth!==undefined)
+        check(['split','image-left'].includes(slide.layout) && Number.isFinite(slide.imageWidth) &&
+          slide.imageWidth>=30 && slide.imageWidth<=65,'Use an image width from 30 to 65 for a split layout')
+      if(slide.titleScale!==undefined)
+        check(Number.isFinite(slide.titleScale) && slide.titleScale>=0.8 && slide.titleScale<=1.5,'Title scale must be 0.8 to 1.5')
       check(layouts.includes(slide.layout) && ['light','dark','tint'].includes(slide.tone),'Invalid layout or tone')
       for (const key of ['title','speech','body','kicker','stat','unit','alt'])
         check(string(slide[key]) || (!['title','speech'].includes(key) && slide[key]===undefined),'Expected text in '+key)

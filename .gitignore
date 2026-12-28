@@ -1,0 +1,20 @@
+# Personal decks belong outside this checkout. Guard against accidental staging.
+*.html
+!src/shell.html
+*.pdf
+*.pptx
+*.key
+*.docx
+*.xlsx
+*.csv
+*.json
+!examples/night-walk.json
+*.env
+.env.*
+node_modules/
+drafts/
+private/
+outputs/
+research/
+.DS_Store
+Thumbs.db

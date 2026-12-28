@@ -8,7 +8,12 @@ Speakers start with the [README prompt](/README.md#copy-this-into-your-coding-ag
 
 ## Architecture and repository map
 
-The repository starts with project documents and the framework. The product is unbuilt. See the [first milestone](/docs/roadmap.md) and [work record](/docs/progress-agent.md).
+The [authoring guide](/PRESENTATION.md) handles new briefs, supplied research, optional complementary research and revisions. The priority is an accessible, complete first draft. Research has no time limit. Speaking time is a separate estimate.
+
+- `tools/deck.mjs` validates and packs version 1 JSON into portable HTML. Its extract command treats saved HTML as data. Use new file names outside Git.
+- `src/model.mjs` defines the data contract and timing. `src/shell.html`, `src/editor.css` and `src/editor.mjs` implement offline editing and presenting. The original demonstration lives in `examples/`.
+- `tools/export.mjs` checks browser layout offline, prints, checks PDF content and optionally renders previews. Only run it on a trusted fresh build.
+- Stable slide IDs and a fresh revision per file isolate local drafts. Browsers may restrict or clear storage. Use Save HTML to move edits between sessions. A prior file is the recovery copy.
 
 ## Runtime, data and trust boundaries
 
@@ -19,7 +24,9 @@ The repository starts with project documents and the framework. The product is u
 
 ## Build, verification and release
 
-Run `python docs/framework/check_records.py` from the root at checkpoints. No application commands exist yet. For review, supply the owner with local HTML and PDF files they can open directly, plus check results and limitations. No test or live deployment environment is designated. Release procedure and receipt naming remain unconfirmed. Keep configured Git identity and signing.
+Run `python docs/framework/check_records.py` at checkpoints. Use the [authoring tool setup](/PRESENTATION.md#verify-and-deliver) and install `axe-core@4.14.1` under the same external tools prefix for tests. With HARNESS_TOOLS set, run `node tests/roundtrip.mjs` and `node tests/editor.mjs` from the root. Tests use synthetic inputs in temporary folders. Repeat with a clean checkout, inspect every demo slide and verify the exact README prompt against new, supplied and revised briefs. See the [work record](/docs/progress-agent.md).
+
+For review, supply local HTML and PDF files the owner can open directly, plus check results and limitations. No test or live deployment environment is designated. Release procedure and receipt naming remain unconfirmed. Keep configured Git identity and signing.
 
 ## Standing working agreement
 

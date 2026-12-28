@@ -9,7 +9,7 @@ export function editor(api) {
   const root=document.documentElement
   const jump=$('#jump'), pace=$('#wpm'), status=$('#status'), warning=$('#warning')
   let current=0, editing=false, presenting=false, dirty=false, conflict=false, previous=null
-  const tell=text=>{ status.textContent=text }
+  const tell=text=>{ if(status.textContent!==text) status.textContent=text }
   const pad=n=>String(n).padStart(2,'0')
   const clock=n=>Math.floor(n/60)+':'+pad(n%60)
   const message='Draft unavailable. Use Save HTML before leaving.'
@@ -97,6 +97,9 @@ export function editor(api) {
     language(slide)
     slide.setAttribute('aria-label','Slide '+(i+1))
     const copy=el(slide,'div','copy')
+    if(s.align) copy.dataset.align=s.align
+    if(s.position) copy.style.justifyContent={top:'flex-start',middle:'center',bottom:'flex-end'}[s.position]
+    if(s.titleScale) copy.style.setProperty('--title-scale',s.titleScale)
     const panel=el(article,'div','speech')
     const header=el(panel,'header')
     el(header,'strong','', 'Slide '+pad(i+1))
@@ -104,7 +107,9 @@ export function editor(api) {
     const details=el(panel,'details','fields')
     el(details,'summary','','Edit slide text')
     const prose=el(panel,'div','prose',s.speech)
+    const caption=el(panel,'label','caption','Speech')
     const speech=el(panel,'textarea','script')
+    caption.htmlFor=speech.id='speech-'+s.id
     language(prose); language(speech)
     speech.setAttribute('aria-label','Speech for slide '+(i+1))
     speech.value=s.speech
@@ -139,6 +144,7 @@ export function editor(api) {
     if(s.body!=null) field(copy,'p',s,'body','Slide text')
     if(s.image) {
       const image=el(slide,'img')
+      if(s.imageWidth) image.style.width=s.imageWidth+'%'
       image.alt=s.alt
       image.src=s.image
     }
@@ -188,6 +194,14 @@ export function editor(api) {
         el(value,'span','unit',s.unit||'')
       })
       redraw()
+      const units=el(el(details,'label','','Unit after values'),'input')
+      units.type='text'
+      units.value=s.unit||''
+      units.oninput=()=>{
+        s.unit=units.value
+        graph.querySelectorAll('.unit').forEach(node=>node.textContent=s.unit)
+        persist();inspect()
+      }
     }
     const footer=el(copy,'footer')
     s.sources?.forEach((source,n)=>{
@@ -217,7 +231,8 @@ export function editor(api) {
       const area=copy.getBoundingClientRect()
       const items=Array.from(copy.children)
       const bounds=items.map(x=>x.getBoundingClientRect())
-      if(bounds.some(b=>b.top<area.top-1 || b.bottom>area.bottom+1) ||
+      if(area.top<slide.getBoundingClientRect().top-1 ||
+         bounds.some(b=>b.top<area.top-1 || b.bottom>area.bottom+1) ||
          [...copy.querySelectorAll('td,th,.field,.value')].some(n=>n.clientWidth && n.scrollWidth>n.clientWidth+2) ||
          items.some(n=>n.scrollWidth>n.clientWidth+2) ||
          bounds.some((b,i)=>i && b.top<bounds[i-1].bottom-1))
@@ -252,7 +267,7 @@ export function editor(api) {
     document.querySelectorAll('.field').forEach(node=>{
       if(on) {
         node.setAttribute('contenteditable','plaintext-only')
-        node.setAttribute('role','textbox')
+        if(!node.matches('h1,th,td,a')) node.setAttribute('role','textbox')
       } else {
         node.removeAttribute('contenteditable')
         node.removeAttribute('role')
@@ -278,7 +293,9 @@ export function editor(api) {
     document.body.classList.add('show')
     $('#stage').hidden=false
     root.requestFullscreen?.().catch(()=>{})
-    $('#exit').focus({preventScroll:true})
+    // Keep controls available to keyboard users without covering the projected slide.
+    $('#stage').tabIndex=-1
+    $('#stage').focus({preventScroll:true})
   }
   document.onfullscreenchange=()=>{ if(!document.fullscreenElement) finish() }
   $('#exit').onclick=finish
