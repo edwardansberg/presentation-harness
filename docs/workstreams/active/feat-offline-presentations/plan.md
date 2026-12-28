@@ -1,0 +1,45 @@
+# First version · From a brief to a talk you can revise
+
+**Proposed for owner review, 2026-12-28.** One workstream delivers both the first talk and the ability to revise it. The [work record](/docs/progress-agent.md) tracks authorization and evidence.
+
+## What the speaker does
+
+1. Paste the [README prompt](/README.md#copy-this-into-your-coding-agent) into a coding agent, with or without a brief. No placeholders to replace. For a revision, provide the latest saved HTML.
+2. Answer only missing questions that change the talk. The agent summarizes the intended takeaway, audience, duration, language, tone, visual direction, pace and research choice. It proposes defaults, a narrative and time budget, then proceeds unless a material choice is unresolved.
+3. Open an HTML file to edit or present, and a PDF to share. In the editor, change a headline, rewrite a paragraph or adjust speaking speed. Watch both the slide time and total change.
+4. Choose **Save HTML** before moving devices or asking an agent for revisions. The agent reads that copy, makes the requested changes and returns new files. The previous copy stays intact.
+
+## Recommended architecture
+
+**Two entry points.** Keep the prompt short. Put the repeatable authoring procedure in `PRESENTATION.md` and route ordinary requests there before development rules. The coding agent supplies intelligence, research and art direction. No API integration or application service. Work outside the checkout in a private folder per talk. Keep research notes, input files, intermediate assets and previous versions there. Test for a clean repository after generation.
+
+**One portable source of truth.** Use a versioned JSON document with stable deck, revision, slide and field IDs. Store language, pace, theme, layouts, editable text, speech, structured chart and table data, approved source links and embedded assets. Keep raw research and generation prompts out. A small JavaScript builder validates the document and bundles it, CSS, assets and the editor into one HTML file. The editor and agent use the same schema and rendering logic. No build tools needed to open it.
+
+**Safe round trip.** Save current data into a fresh, inert JSON block with safe escaping. Read that block without running imported scripts. Validate before rendering, reject unsafe links and unsupported versions, and never run code from the deck. Use structured design settings and trusted layout code. Start revisions from the supplied file, diff fields by ID, protect unrelated edits and write a new version. Surface competing changes to the same field. Never silently replace a newer draft.
+
+**Local recovery.** Save edits to browser storage under deck and base revision IDs. Show saved, restored or failed status. If storage is blocked or full, keep editing available and offer Save HTML with a warning before leaving. A browser draft cannot reliably travel with a file or be read by another agent. Make the handoff visible in the editor.
+
+**Independent visual design.** Use a quiet, accessible toolbar, sticky slide beside readable speech on desktop, and stacked content on narrow screens. Isolate toolbar typography and colors from the slide canvas. Compose 16:9 slides from flexible regions for illustrations, headlines, narrative, comparisons, data and citations. Allow per-deck typography, palette, grid, image treatment and spacing. Use licensed embedded assets or original vector art. Keep text editable and chart geometry tied to data. Flag overflow with the slide number before export. Avoid shrinking text to illegibility.
+
+**One canvas for three modes.** Edit plain text in place and the speech by paragraph. Update navigation labels, charts and timings immediately. Use locale-aware word segmentation and cumulative rounded seconds, deriving each slide duration from adjacent boundaries. Start at an adjustable 125 words per minute. Offer keyboard, selector and touch navigation. Present the active slide alone using browser fullscreen with a viewport fallback. Render the same slides to print, one per page. Provide browser Save as PDF for speakers and automate PDF creation for the agent.
+
+**Minimal dependencies.** Prefer plain browser JavaScript and a small Node.js command for assembly and import. Use Playwright with Chromium for verification and PDF production. The agent detects available tools and handles permitted setup outside the source tree. No mandatory paid tools. If automation is unavailable, try an installed browser's PDF capability, report any unverified behavior and keep the HTML usable. Manual printing alone does not pass the delivery test.
+
+## Build order after approval
+
+1. **Close the editing loop first.** Prove local file storage, download, offline reopen and print with a short original talk. Include navigation, timing, real save status, keyboard access, error recovery and an agent revision. A second session must retain edits before expanding the design system.
+2. **Complete authoring and design.** Add brief handling, optional research, source verification, complete speech, flexible layouts, original artwork, charts, tables, mobile behavior and fullscreen. Test two distinct visual directions. Build an original public demo about planning a community night walk, with clearly labeled illustrative data. Keep the researched transportation rehearsal private.
+3. **Prove the handoff.** Run the checks below, inspect all pages, fix failures and repeat from a fresh checkout. Finalize the README and authoring guide using the observed steps. Give the owner HTML and PDF files to try directly, along with evidence and limits.
+
+## Acceptance and verification
+
+The first two checks block expansion beyond the initial workflow. All checks block the first version's handoff for acceptance. Repeat affected checks after each fix and the full suite against the review revision.
+
+- **Edit and resume.** In an offline browser, edit a title, speech, pace and chart value. Reload, download, rename and reopen in a fresh profile. Have a new agent reorder slides and change one unrelated field. Compare all unaffected fields by ID, including Unicode, punctuation and paragraph breaks. Fail on any lost change, stale restore, executable text or overwritten input. Simulate denied storage, corrupt drafts and a conflicting revision.
+- **Timing.** With 250 spoken words, expect 2:00 at 125 and 1:40 at 150. Empty speech takes zero. Exclude titles and sources. Reject invalid speed. Check that cumulative boundaries agree with the total after each edit, including short slides and a language without spaces. Estimates are rehearsal aids.
+- **Onboarding.** In a clean environment start a fresh agent with only the exact README prompt and a brief. For pre-merge testing supply a clean checkout of the proposed revision as the existing copy. Check retrieval separately against that revision. Verify the default URL again after an authorized merge. No user commands, hidden context, development questions, external accounts for the tool or tracked file changes. Test an incomplete brief and a revision too.
+- **Content.** Rehearse a 25-minute general-audience talk on the future of urban transportation. Proposed tolerance is one minute either side at the agreed pace. Read the speech aloud for flow, transitions and correspondence to each slide. Independently open cited sources and trace material claims and numbers to supporting passages. Mark projections and uncertainty. With research off, perform no external research. If access fails, flag or omit unverified claims.
+- **Design and controls.** Automate browser checks at 1440, 1024, 390 and 320 pixels wide, plus landscape and print. Inspect bounds, unintended overlaps, clipped text, missing assets and controls. Exercise long titles, tables, charts and large transcripts. Test focus, arrow keys, Escape, slide selection, editing shortcuts and fullscreen fallback. Fail if typing moves slides, speech leaks into presentation mode, or overflow is silent. Review every slide visually at presentation size. Compare both talks for genuinely distinct composition and typography.
+- **Offline and privacy.** Open downloaded HTML from disk with network blocked and record attempted requests. Require working assets, editing, navigation, saving and presenting with zero automatic remote fetches. Check outputs for private paths, raw inputs and hidden notes beyond intended speech. Inspect Git status and tracked files for leakage.
+- **PDF.** Automate export after edits. Independently count pages, check proportions, extract text, verify changed slide content and search for unique transcript and toolbar markers. Render every page and compare with its slide. Fail on blank or extra pages, wrong order, cropping, missing art, editor controls or speech.
+- **Owner review.** The owner judges visual quality, natural speech, ease of use and final acceptance. The agent reports browser coverage, remaining limitations and any failed or pending checks. Acceptance grants no merge, deployment or release permission.

@@ -1,68 +1,39 @@
-# Progress-Driven SDLC
+# presentation-harness
 
-**Short conversations. Clear progress. Human control.**
+Turn a brief into an editable, offline presentation with a complete timed speech and a slides-only PDF. Use the coding agent you already have.
 
-A project template for building software with an AI coding agent, made for people who are not programmers. You say what you want and make the decisions that matter. The agent investigates, plans, builds, checks its own work and keeps a written memory of the project, so each session continues where the last one stopped.
+## Copy this into your coding agent
 
-It is a set of documents, not a program. Nothing is installed and nothing runs by itself.
-
-## What a session looks like
-
-You do not read code or logs. When you are needed, the agent sends a short briefing like this one:
-
-> Repeated clicks now reuse one report job, and the result is ready for you to try. Duplicate-request and error-recovery checks passed, but the waiting message still needs your team's review. Try repeated clicks and the waiting message in the review version, then accept the result or describe the correction you want.
-
-The same text is saved in the project, so you can always see where things stand.
-
-## How work moves
-
-1. **Plan.** You describe a goal. The agent inspects the project and writes a plan for you to approve.
-2. **Build.** The agent builds and checks the work on a separate line of work (a branch) and saves its progress as it goes.
-3. **Try.** You try the result, in a test version if your project has one. You accept it or ask for changes.
-4. **Close.** The agent files the finished work in the project's history. On your word, it joins the main version (a merge).
-5. **Release.** On your word, the merged version goes live, and the release is marked.
-
-The agent does routine work without asking: planning, building, checking, fixing, saving and uploading to its own branch. You keep every decision that matters: what to build, accepting a result, merging, going live, deleting data and spending money.
-
-## Start a new project
-
-1. On this repository's page, choose **Use this template**, then **Create a new repository**. Leave **Include all branches** unchecked.
-2. Open the new repository with your coding agent. Most agent apps let you connect your GitHub account and pick the repository. With an agent that runs on your own computer, download the repository first (tools call this "clone") and open that folder in the agent.
-3. Send this prompt with your goal filled in:
+**Preview only.** The first version is in planning. The presentation guide and generator are still to come.
 
 ```text
-Read AGENTS.md and follow it. My first goal for this project is:
-<what you want to achieve, and anything the agent must respect>.
+Help me create or revise a presentation. Get a fresh copy of
+https://github.com/edwardansberg/presentation-harness or use an existing copy.
+Follow PRESENTATION.md. If it's missing, tell me and stop.
 
-This is the first session. Initialize the project as docs/framework/start.md
-describes, then plan the goal and show me the plan before you build.
-Recommend a smaller solution if one meets the goal.
+Handle setup for me. Keep my files outside the repository. Don't publish
+anything. If I'm revising a talk, start from my latest saved HTML and
+preserve my edits.
 
-I authorize the routine actions of the default working agreement for this
-repository: a separate development branch, planning, building, checks, fixes,
-document updates, commits, ordinary pushes to that branch and a draft pull
-request. Record this agreement in docs/context.md. It stays valid for later
-goals I give you, until I change it.
+Ask what I need, using anything I've already told you. Suggest defaults
+for missing details. Research only if I ask, and link claims to sources
+you've checked.
 
-Ask me before anything else: accepting results, merging, deploying, live
-data, deleting or other irreversible actions, and spending money.
+Design the slides and write the full speech in my voice. Check the timing
+and layout. Give me the editable offline HTML and slides-only PDF, tell me
+what you verified, and show me how to save edits for our next session.
 ```
 
-Sending the prompt is what gives the permission; the text sitting in a repository gives none. Edit it first if you want less, for example no uploads. If you want the agent to build straight after planning, replace "show me the plan before you build" with "carry it through to a result I can review".
+Add your brief in the same message or answer the agent when it asks.
 
-The [guide](docs/framework/guide.md) explains each term and what to say at each step.
+> I need a 25-minute presentation about the future of urban transportation for a general audience. Research the subject, create attractive slides and write my complete speech.
 
-## Add it to an existing project, or update
+## Return to a talk
 
-Open your existing repository with your coding agent and send the [adoption prompt](docs/framework/guide.md#adopt-or-update). The agent works out whether this is a first adoption or an update. It keeps your product files, rules and history, and stops for your review.
+The planned editor saves a draft in your browser. Use **Save HTML** to take your edits with you. Give that file to your agent next time. The HTML includes your speech. Share the PDF when people should see only the slides.
 
-## Learn more
+## Develop the harness
 
-- [Guide for humans](docs/framework/guide.md): the steps in plain language, what to say, a glossary.
-- [AGENTS.md](AGENTS.md): the rules your agent follows. The playbooks and definitions behind them are in `docs/framework/`.
-- [Changelog](docs/upstream/CHANGELOG.md): versions, and what changes for existing projects.
-- [Maintaining this framework](docs/upstream/maintain-template.md): for contributors to this repository only.
+[Progress-Driven SDLC](https://github.com/edwardansberg/progress-driven-sdlc) guides work on the software. Creating a talk requires no branches, commits or approvals. For changes to the harness, start with [AGENTS.md](AGENTS.md), the [current plan](docs/progress-agent.md) and the [roadmap](docs/roadmap.md).
 
-## License
-
-[MIT](LICENSE). A project created from this template keeps the notice with the framework's documents, as `docs/framework/LICENSE`. Your own product can use any licence you choose.
+[MIT license](LICENSE) · [Framework notice](docs/framework/LICENSE)

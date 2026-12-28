@@ -1,24 +1,17 @@
-# Product Roadmap
+# Product roadmap
 
-Status: Not initialized
-Authority: Human-confirmed direction; not implementation or release authorization
+The owner set this direction on 2026-12-28. Implementation and release require separate approval.
 
-## Current
+## Current · First offline presentation
 
-No confirmed outcome or active workstream.
+One README prompt takes a speaker from a brief or an edited file to a complete talk. Their agent handles planning, optional sourced research, design, writing and verification. Speakers can edit and rehearse independently, present full screen, save a portable copy, return with it for revisions and share a slides-only PDF.
 
-## Next
+Exit evidence includes an original public demo, a clean-checkout rehearsal with a real agent, offline edit and recovery tests, a second session preserving changes, visual review and owner acceptance. See the [work record](/docs/progress-agent.md).
 
-No confirmed next outcome.
+## Later direction
 
-## Later
+Let people reuse their own styles, research methods, preferences and workflows across talks. Timing and scope remain open.
 
-No confirmed later outcome.
+## Recently completed or parked
 
-## Deferred
-
-No project commitments recorded.
-
-## Recently Completed or Parked
-
-No project outcomes recorded. A completed outcome links its archive. This file does not say what is live; [release receipts](framework/release.md#release-receipts) do. Initialize only from this project's evidence and human decisions.
+None.
